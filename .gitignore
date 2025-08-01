@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Build directories
+build/
+DerivedData/
+
+# Xcode
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+
+# Swift Package Manager
+.build/
+Packages/
+.swiftpm/
+
+# DMG files (keep only specific versions)
+*.dmg
+!wallset-mdm_v1.0.dmg
+
+# Temporary files
+*.tmp
+*.temp
+*.log
