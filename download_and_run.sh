@@ -17,16 +17,14 @@ NC='\033[0m' # No Color
 echo "🚀 wallset-mdm Download and Run Script"
 echo "======================================"
 
-# Function to download from GitHub releases
+# Function to download from GitHub raw files
 download_from_release() {
-    echo -e "${GREEN}Downloading from GitHub releases...${NC}"
+    echo -e "${GREEN}Downloading from GitHub repository...${NC}"
     
-    if [ "$RELEASE_TAG" = "latest" ]; then
-        DOWNLOAD_URL="https://github.com/$GITHUB_USER/$GITHUB_REPO/releases/latest/download/$ASSET_NAME"
-    else
-        DOWNLOAD_URL="https://github.com/$GITHUB_USER/$GITHUB_REPO/releases/download/$RELEASE_TAG/$ASSET_NAME"
-    fi
+    # Use raw file URL instead of releases
+    DOWNLOAD_URL="https://github.com/$GITHUB_USER/$GITHUB_REPO/raw/main/$ASSET_NAME"
     
+    echo "Downloading from: $DOWNLOAD_URL"
     curl -L -o "$ASSET_NAME" "$DOWNLOAD_URL"
 }
 
