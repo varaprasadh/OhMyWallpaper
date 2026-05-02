@@ -1,7 +1,7 @@
 #!/bin/bash
 
-APP_NAME="wallset-mdm"
-DMG_NAME="wallset-mdm"
+APP_NAME="OhMyWallpaper"
+DMG_NAME="OhMyWallpaper"
 VERSION="1.0"
 
 echo "Creating DMG installer..."
@@ -19,11 +19,11 @@ ln -s /Applications "$DMG_TEMP/Applications"
 
 # Create README file
 cat > "$DMG_TEMP/README.txt" << EOF
-wallset-mdm v$VERSION
+OhMyWallpaper v$VERSION
 ================================
 
 INSTALLATION:
-1. Drag "wallset-mdm" to the Applications folder
+1. Drag "OhMyWallpaper" to the Applications folder
 2. Double-click to run from Applications
 
 FIRST RUN:

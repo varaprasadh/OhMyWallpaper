@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct ImageToPNGConverterApp: App {
+struct OhMyWallpaperApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

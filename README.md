@@ -1,4 +1,4 @@
-# Image to PNG Converter
+# OhMyWallpaper
 
 A simple Mac app for converting images to PNG format and saving them to the SureMDM wallpapers folder.
 
@@ -21,7 +21,6 @@ A simple Mac app for converting images to PNG format and saving them to the Sure
 ### Using Command Line
 
 ```bash
-cd ImageToPNGConverter
 ./build.sh
 ```
 
@@ -41,4 +40,4 @@ The app requires write access to `/Library/Application Support/SureMDMNixMac/wal
 
 ## Note
 
-The app is sandboxed by default. For production use, you may want to adjust the entitlements based on your security requirements.
+The app is unsandboxed by default (see `OhMyWallpaper.entitlements`). For production use, adjust entitlements based on your security requirements.

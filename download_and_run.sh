@@ -1,29 +1,29 @@
 #!/bin/bash
 
-# Download and Run Script for wallset-mdm
+# Download and Run Script for OhMyWallpaper
 # This script downloads the app from GitHub and runs it bypassing Gatekeeper
 
 # Configuration
 GITHUB_USER="varaprasadh2"
 GITHUB_REPO="temporary"
 RELEASE_TAG="latest"  # or specific version like "v1.0"
-ASSET_NAME="wallset-mdm_v1.0.zip"  # or .dmg
+ASSET_NAME="OhMyWallpaper_v1.0.zip"  # or .dmg
 
 # Colors for output
 GREEN='\033[0;32m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-echo "🚀 wallset-mdm Download and Run Script"
+echo "🚀 OhMyWallpaper Download and Run Script"
 echo "======================================"
 
 # Function to download from GitHub raw files
 download_from_release() {
     echo -e "${GREEN}Downloading from GitHub repository...${NC}"
-    
+
     # Use raw file URL instead of releases
     DOWNLOAD_URL="https://github.com/$GITHUB_USER/$GITHUB_REPO/raw/main/$ASSET_NAME"
-    
+
     echo "Downloading from: $DOWNLOAD_URL"
     curl -L -o "$ASSET_NAME" "$DOWNLOAD_URL"
 }
@@ -58,7 +58,7 @@ echo -e "${GREEN}Download complete!${NC}"
 if [[ "$ASSET_NAME" == *.zip ]]; then
     echo "Extracting ZIP file..."
     unzip -q "$ASSET_NAME"
-    APP_PATH="wallset-mdm.app"
+    APP_PATH="OhMyWallpaper.app"
 elif [[ "$ASSET_NAME" == *.dmg ]]; then
     echo "Mounting DMG file..."
     # Mount the DMG
@@ -67,7 +67,7 @@ elif [[ "$ASSET_NAME" == *.dmg ]]; then
     cp -R "$MOUNT_POINT"/*.app ./
     # Unmount
     hdiutil detach "$MOUNT_POINT" -quiet
-    APP_PATH="wallset-mdm.app"
+    APP_PATH="OhMyWallpaper.app"
 else
     echo -e "${RED}Error: Unsupported file type${NC}"
     exit 1
@@ -88,9 +88,9 @@ echo -e "${GREEN}Removing Gatekeeper quarantine attributes...${NC}"
 # Remove quarantine attributes to bypass Gatekeeper
 xattr -cr "$APP_PATH"
 
-echo -e "${GREEN}Launching wallset-mdm...${NC}"
+echo -e "${GREEN}Launching OhMyWallpaper...${NC}"
 # Run the app directly
-"$APP_PATH/Contents/MacOS/wallset-mdm" &
+"$APP_PATH/Contents/MacOS/OhMyWallpaper" &
 
 echo -e "${GREEN}✅ App launched successfully!${NC}"
 echo ""

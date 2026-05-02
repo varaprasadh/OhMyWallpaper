@@ -1,8 +1,8 @@
 #!/bin/bash
 
-# Simple build script for Image to PNG Converter
+# Simple build script for OhMyWallpaper
 
-APP_NAME="wallset-mdm"
+APP_NAME="OhMyWallpaper"
 BUILD_DIR="build"
 
 # Clean and create build directory
@@ -11,12 +11,12 @@ mkdir -p "$BUILD_DIR"
 
 # Compile the app
 echo "Compiling app..."
-swiftc main.swift \
-    -o "$BUILD_DIR/wallset-mdm" \
+swiftc ContentView.swift OhMyWallpaperApp.swift \
+    -o "$BUILD_DIR/$APP_NAME" \
     -framework SwiftUI \
     -framework AppKit \
     -framework UniformTypeIdentifiers \
-    -target arm64-apple-macos12.0 \
+    -target arm64-apple-macos13.0 \
     -parse-as-library
 
 # Create app bundle
@@ -25,13 +25,13 @@ mkdir -p "$APP_BUNDLE/Contents/MacOS"
 mkdir -p "$APP_BUNDLE/Contents/Resources"
 
 # Copy executable
-cp "$BUILD_DIR/wallset-mdm" "$APP_BUNDLE/Contents/MacOS/"
+cp "$BUILD_DIR/$APP_NAME" "$APP_BUNDLE/Contents/MacOS/"
 
 # Copy Info.plist
 cp Info.plist "$APP_BUNDLE/Contents/"
 
 # Make executable
-chmod +x "$APP_BUNDLE/Contents/MacOS/wallset-mdm"
+chmod +x "$APP_BUNDLE/Contents/MacOS/$APP_NAME"
 
 # Sign the app
 codesign --force --deep --sign - "$APP_BUNDLE"
