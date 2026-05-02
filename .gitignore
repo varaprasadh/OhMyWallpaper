@@ -17,9 +17,11 @@ xcuserdata/
 Packages/
 .swiftpm/
 
-# DMG files (keep only specific versions)
+# Distributables (commit specific versioned artifacts only)
 *.dmg
+*.zip
 !OhMyWallpaper_v1.0.dmg
+!OhMyWallpaper_v1.0.zip
 
 # Temporary files
 *.tmp
